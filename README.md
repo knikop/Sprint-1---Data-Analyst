@@ -20,15 +20,15 @@ measurable one, trusting nothing in a raw export, and separating « statisticall
 ». This sprint is a full rehearsal of a data-analyst case interview. 
 
 ### 2. Learning outcomes (what you must be able to do afterwards) 
-• Audit a multi-table export, find its defects, and document every fix in a cleaning log. 
-• Build an order-level fact table with SQL and pandas and define KPIs (GMV, AOV, on-time rate, repeat 
+- Audit a multi-table export, find its defects, and document every fix in a cleaning log. 
+- Build an order-level fact table with SQL and pandas and define KPIs (GMV, AOV, on-time rate, repeat 
 rate, retention) precisely. 
-• Choose and run the right test for a comparison — Welch t / Mann-Whitney, chi-square with 
+- Choose and run the right test for a comparison — Welch t / Mann-Whitney, chi-square with 
 confidence intervals, Kruskal-Wallis, Spearman — and always pair it with an effect size (Cohen's d, 
 Cliff's δ, risk difference, relative risk). 
-• Recognise Simpson's paradox, selection effects and « significant but negligible » results, and explain 
+- Recognise Simpson's paradox, selection effects and « significant but negligible » results, and explain 
 them to a non-technical audience. 
-• Write recommendations ranked by impact and effort, and say which data would change the answer. 
+- Write recommendations ranked by impact and effort, and say which data would change the answer. 
 
 ### 3. Data 
 Seven tables, 75 000 orders, 32 000 customers, 1 200 sellers, 4 000 products, January 2024 to December 
@@ -38,7 +38,10 @@ Seven tables, 75 000 orders, 32 000 customers, 1 200 sellers, 4 000 products, Ja
 *Warning.* The export is raw. It contains duplicates, placeholder values, impossible timestamps, inconsistent 
 labels, orphan records and missing values — at least ten distinct defect types. Any KPI computed before the 
 audit is wrong. Finding and documenting these defects is part of the grade. 
-*Definitions used by the committee.* GMV = Σ(unit_price × quantity) + freight on non-cancelled orders · AOV 
-= GMV ÷ orders · On time = delivered on or before estimated_delivery_date · Delivery time = delivered_ts − 
-order_purchase_ts (days) · Approval delay = order_approved_ts − order_purchase_ts (hours) · Repeat buyer 
-= customer with ≥ 2 non-cancelled orders. 
+*Definitions used by the committee.*
+- GMV = Σ(unit_price × quantity) + freight on non-cancelled orders
+- AOV = GMV ÷ orders ·
+- On time = delivered on or before estimated_delivery_date
+- Delivery time = delivered_ts − order_purchase_ts (days)
+- Approval delay = order_approved_ts − order_purchase_ts (hours)
+- Repeat buyer = customer with ≥ 2 non-cancelled orders. 
