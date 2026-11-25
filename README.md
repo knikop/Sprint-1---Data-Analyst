@@ -35,10 +35,13 @@ Seven tables, 75 000 orders, 32 000 customers, 1 200 sellers, 4 000 products, Ja
 2025. Two ways to access them; both give identical raw tables: 
 - CSV files in data/raw/ (customers, sellers, products, orders, order_items, payments, reviews). 
 - Neon PostgreSQL, schema laurier_raw, read-only credentials in the course space; copy .env.example to .env and set DATABASE_URL. The helper src/data_access.py (load_tables, sql) handles both. 
-*Warning.* The export is raw. It contains duplicates, placeholder values, impossible timestamps, inconsistent 
+
+#### *Warning.* 
+The export is raw. It contains duplicates, placeholder values, impossible timestamps, inconsistent 
 labels, orphan records and missing values — at least ten distinct defect types. Any KPI computed before the 
 audit is wrong. Finding and documenting these defects is part of the grade. 
-*Definitions used by the committee.*
+
+#### *Definitions used by the committee.*
 - GMV = Σ(unit_price × quantity) + freight on non-cancelled orders
 - AOV = GMV ÷ orders ·
 - On time = delivered on or before estimated_delivery_date
