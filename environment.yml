@@ -1,0 +1,13 @@
+# Conda environment for the Place Laurier sprint.
+# Create:   conda env create -f environment.yml
+# Update:   conda env update -f environment.yml --prune
+name: laurier
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
+      - pytest
+      - pyarrow
