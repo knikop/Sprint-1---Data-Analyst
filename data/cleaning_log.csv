@@ -1,13 +1,36 @@
 table,issue,rows,action
 orders,exact duplicate rows,300,dropped
 order_items,exact duplicate rows,499,dropped
-order_items,unit_price placeholder 99999,25,replaced by product list_price
+order_items,"same (order_id, item_seq) with conflicting price",1,"kept the copy with a real price, dropped the 99 999 $ copy"
+customers,duplicate customer_id,0,none found
+products,duplicate product_id,0,none found
+sellers,duplicate seller_id,0,none found
+reviews,duplicate review_id,0,none found
+reviews,more than one review per order,0,none found
+order_items,"unit_price placeholder 99 999 $ (25 raw, 1 removed as key duplicate)",24,replaced by product list_price
 order_items,quantity = 0,40,line dropped
-order_items,negative freight_value,30,sign removed
+order_items,negative freight_value,30,sign removed (abs)
 orders,delivered_ts earlier than shipped_ts,50,delivered_ts set to NULL
-orders,orders left without items after dropping quantity-0 lines,23,excluded from value metrics (no order_value)
-payments,orders with no payment record,137,kept; flagged has_payment=False (finance to reconcile)
-reviews,reviews on canceled orders,60,excluded from satisfaction analysis (kept for the complaint analysis)
-products,category spelling variants,125,normalised to canonical label
-customers,city spelling variants (Montréal),1380,normalised
-customers,postal_fsa missing,800,kept as NULL (region still known)
+orders,approved before purchase,0,none found
+orders,shipped before approved,0,none found
+orders,estimated delivery before purchase date,0,none found
+reviews,review_score outside 1–5,0,none found
+payments,payment_value <= 0,0,none found
+customers,signup_date after the customer's first order,17046,kept but not trusted; cohorts use first-order month instead
+orders,customer_id not in customers,0,none found
+order_items,order_id not in orders,0,none found
+order_items,product_id not in products,0,none found
+reviews,order_id not in orders,0,none found
+orders,orders left without items after dropping quantity-0 lines,23,kept; excluded from value metrics (order_value = NULL)
+payments,orders with no payment record (all statuses),150,kept; flagged has_payment = False (finance to reconcile)
+payments,… of which non-cancelled,137,same; these are in GMV
+reviews,reviews on cancelled orders,60,excluded from delivery-satisfaction analysis (kept for complaints)
+payments,payment_value differs from items + freight by > 1 $,8875,kept; GMV uses item prices (see note on debit cards)
+customers,city spelling variants,1380,normalised to the most common spelling
+products,category spelling variants,125,mapped to canonical label
+sellers,seller_city spelling variants,0,none found
+customers,region spelling variants,0,none found
+sellers,seller_region spelling variants,0,none found
+customers,postal_fsa missing,800,kept as NULL (region is still known)
+orders,order_approved_ts missing,175,expected: statuses ['processing']
+orders,delivered_ts missing on non-delivered orders,5777,expected (not delivered); not a defect
