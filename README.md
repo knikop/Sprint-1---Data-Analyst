@@ -49,3 +49,28 @@ Full scorecard, 11 ranked recommendations and limitations: section 6 of the note
 └── tests/
     └── test_data_quality.py      ← sanity tests on the raw files
 ```
+
+## How to reproduce
+
+Tested on Windows with Anaconda and Python 3.12.
+
+1. **Create the environment** (Anaconda Prompt, from the repository root):
+   ```bat
+   conda env create -f environment.yml
+   conda activate laurier
+   python -m ipykernel install --user --name laurier --display-name "Python (laurier)"
+   ```
+2. **Check the raw files:** `python -m pytest -q tests` → 3 passed, 2 skipped (the skipped tests need the instructor's ground truth).
+3. **Optional — Postgres.** Without a database the notebook reads the CSV files, with identical results.
+   I used my own Neon project, loaded with the course script:
+   ```powershell
+   $env:DATABASE_URL = 'postgresql://USER:PASSWORD@HOST.neon.tech/DBNAME?sslmode=require'
+   python src/load_to_neon.py
+   ```
+   Then copy `.env.example` to `.env` and set the same URL with the `+psycopg` driver:
+   `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST.neon.tech/DBNAME?sslmode=require`.
+   `python src/data_access.py` should print `source: Neon PostgreSQL (laurier_raw)`.
+4. **Run the analysis:** open `notebooks/eda_place_laurier.ipynb` with the *Python (laurier)* kernel and run all cells,
+   or headless: `jupyter nbconvert --to notebook --execute --inplace notebooks/eda_place_laurier.ipynb`.
+   The notebook stops on an `assert` if any reconciliation check fails. A full run takes about two minutes.
+
