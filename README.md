@@ -23,3 +23,29 @@ effect size each, and turns the results into ranked recommendations.
 | BNPL | The "+274 $ basket" of Paiement en 4 is eligibility selection (≥ 150 $), not a real effect | 18 |
 
 Full scorecard, 11 ranked recommendations and limitations: section 6 of the notebook.
+
+## Repository layout
+
+```
+├── README.md                     ← this file
+├── environment.yml               ← conda environment (Python 3.12 + requirements.txt)
+├── requirements.txt
+├── .env.example                  ← copy to .env and set DATABASE_URL (optional)
+├── data/
+│   ├── raw/                      ← the 7 raw CSV files, as received
+│   ├── cleaning_log.csv          ← written by the notebook (section 2)
+│   └── processed/                ← fact_orders.parquet, written by the notebook (git-ignored)
+├── notebooks/
+│   └── eda_place_laurier.ipynb   ← the analysis: audit → fact table → EDA → 20 questions → synthesis
+├── sql/
+│   ├── schema.sql                ← Postgres DDL for schema laurier_raw
+│   ├── eda_queries_examples.sql  ← starter queries from the course
+│   └── eda_queries.sql           ← my five audit / EDA queries (run in the notebook appendix)
+├── src/
+│   ├── data_access.py            ← load_tables() / sql(): same tables from CSV or Postgres
+│   └── load_to_neon.py           ← loads the CSVs into Neon
+├── docs/
+│   └── executive_summary.pdf     ← one-page summary for the investment committee
+└── tests/
+    └── test_data_quality.py      ← sanity tests on the raw files
+```
