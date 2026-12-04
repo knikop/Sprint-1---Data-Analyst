@@ -80,3 +80,12 @@ Tested on Windows with Anaconda and Python 3.12.
 - **AOV** = GMV ÷ number of sale orders with a value.
 - **On time** = delivered on or before `estimated_delivery_date`; defined only for delivered orders.
 - **Repeat buyer** = customer with ≥ 2 non-cancelled orders. **Cohort** = month of the first non-cancelled order.
+
+## Data cleaning summary
+
+35 checks were run and 15 defect types handled (full log in `data/cleaning_log.csv` and the notebook appendix), including
+300 duplicate orders, 500 duplicate order lines (one a near-duplicate), 25 placeholder prices of 99 999 $, 40 zero quantities,
+30 negative freights, 50 deliveries before shipment, 150 orders without payment, 60 reviews on cancelled orders, category and
+city spelling variants, 800 missing postal codes, and an unreliable `signup_date`. Cleaning lowers GMV by 2.9 M$ (−13.7 %).
+The fact table reconciles to the cent with the cleaned order lines and with the course's example SQL.
+
