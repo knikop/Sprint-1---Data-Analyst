@@ -74,3 +74,9 @@ Tested on Windows with Anaconda and Python 3.12.
    or headless: `jupyter nbconvert --to notebook --execute --inplace notebooks/eda_place_laurier.ipynb`.
    The notebook stops on an `assert` if any reconciliation check fails. A full run takes about two minutes.
 
+## Definitions
+
+- **GMV** = Σ (unit_price × quantity) + freight on non-cancelled orders (status not `canceled` / `unavailable`), from cleaned order lines.
+- **AOV** = GMV ÷ number of sale orders with a value.
+- **On time** = delivered on or before `estimated_delivery_date`; defined only for delivered orders.
+- **Repeat buyer** = customer with ≥ 2 non-cancelled orders. **Cohort** = month of the first non-cancelled order.
