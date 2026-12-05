@@ -1,0 +1,5 @@
+# Never commit .env — it holds the password.
+#
+# Keep the "+psycopg" part: it tells SQLAlchemy to use psycopg 3, the driver in requirements.txt.
+# Without it, SQLAlchemy 2.0.x looks for psycopg2 instead, fails, and data_access.py quietly falls back to CSV.
+DATABASE_URL=
