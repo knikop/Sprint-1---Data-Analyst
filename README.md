@@ -89,3 +89,8 @@ Tested on Windows with Anaconda and Python 3.12.
 city spelling variants, 800 missing postal codes, and an unreliable `signup_date`. Cleaning lowers GMV by 2.9 M$ (−13.7 %).
 The fact table reconciles to the cent with the cleaned order lines and with the course's example SQL.
 
+## Limitations
+
+The data is observational: findings on BIENVENUE10, approval delay, Paiement en 4 and weekend/Q4 delivery are associations
+that need experiments before they are relied on. GMV is not revenue (no commissions, discounts or returns), reviews cover
+70 % of delivered orders, and two years of data give only two seasonal cycles. Details in notebook section 6.4.
