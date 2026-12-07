@@ -100,6 +100,13 @@ postal code) and language preference. In this project:
 - postal FSA and language were not used in any output; city was used only to correct spelling variants;
 - the database credentials are kept in `.env`, which is excluded from the repository by `.gitignore`.
 
+## Use of AI tools
+
+I used Claude (Anthropic) as a coding and writing assistant. Every AI-assisted code cell is marked
+`# AI-assisted (Claude) — reviewed and adapted by Konstantinos Nikopoulos`, and every AI-assisted answer is marked in its heading.
+AI help covered: the cleaning and fact-table code, the statistics helper functions, the chart code,
+and assisting with the organization and writing of the 20 questions answers and sections of the synthesis. I ran every cell, checked the numbers against the outputs, and can explain each line of code.
+
 ## Limitations
 
 The data is observational: findings on BIENVENUE10, approval delay, Paiement en 4 and weekend/Q4 delivery are associations
