@@ -89,6 +89,17 @@ Tested on Windows with Anaconda and Python 3.12.
 city spelling variants, 800 missing postal codes, and an unreliable `signup_date`. Cleaning lowers GMV by 2.9 M$ (−13.7 %).
 The fact table reconciles to the cent with the cleaned order lines and with the course's example SQL.
 
+## Personal data and Law 25
+
+The `customers` table contains personal information: customer identifier, city, postal FSA (first three characters of the
+postal code) and language preference. In this project:
+
+- the data was used only for this course analysis, on my own machine and a private Neon database;
+- every chart and table is **aggregated** (by region, category, cohort or segment); no customer-level row is published in the
+  notebook outputs, the report or the dashboard;
+- postal FSA and language were not used in any output; city was used only to correct spelling variants;
+- the database credentials are kept in `.env`, which is excluded from the repository by `.gitignore`.
+
 ## Limitations
 
 The data is observational: findings on BIENVENUE10, approval delay, Paiement en 4 and weekend/Q4 delivery are associations
